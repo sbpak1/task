@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  backend:
+    image: sbpak/task-backend:latest   # 1번에서 만든 백엔드 이미지
+    container_name: backend
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      RDS_ENDPOINT: ${RDS_ENDPOINT}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS}
+
+  frontend:
+    image: sbpak/task-frontend:latest   # 프론트도 나중에 Dockerfile 만들어서 빌드해야 함
+    container_name: frontend
+    restart: always
+    ports:
+      - "3000:80"
+    environment:
+      VITE_API_BASE: ${VITE_API_BASE}
